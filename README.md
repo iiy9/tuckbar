@@ -77,6 +77,14 @@ macOS 27 can limit the menu bar to a list of allowed apps. Tuckbar asks for that
 | `Tests/run.sh` | Checks which icons get tucked away |
 | `Tools/render.sh` | Redraws the icon and the images above |
 
+## More from this family
+
+| App | What it does |
+|---|---|
+| [Portbar](https://github.com/iiy9/portbar) | Shows which project is on which port, and stops it. |
+| [Clipbar](https://github.com/iiy9/clipbar) | Remembers the last texts you copied, in memory only. |
+| [Cambar](https://github.com/iiy9/cambar) | A quick look at your camera before a call. |
+
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
