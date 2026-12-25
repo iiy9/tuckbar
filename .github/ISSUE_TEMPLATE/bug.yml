@@ -1,0 +1,37 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you did and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Which app's icon?
+      placeholder: Leave empty if it is not about one app
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "27.3.1"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tuckbar version
+      description: Select Tuckbar in Applications and press Command-I.
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options: [Homebrew, build.sh]
+    validations:
+      required: true

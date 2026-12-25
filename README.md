@@ -73,6 +73,10 @@ macOS 27 can limit the menu bar to a list of allowed apps. Tuckbar asks for that
 | `Sources/Shim.m` | Calls into the private framework |
 | `Tools/render.sh` | Redraws the icon and the images above |
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Credits
 
 [Hidden Bar](https://github.com/dwarvesf/hidden) worked out how to hide icons on macOS 27. Tuckbar learned it from there.
