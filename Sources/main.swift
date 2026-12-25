@@ -3,14 +3,13 @@ import Combine
 import SwiftUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    private let item = AppDelegate.makeItem("arrow", position: 1)
     private let store = Store()
     private let popover = NSPopover()
     private var updates: Set<AnyCancellable> = []
     private var groupItems: [UUID: NSStatusItem] = [:]
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        item.autosaveName = "tuckbar"
         item.button?.target = self
         item.button?.action = #selector(clicked)
         item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -25,6 +24,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         store.$groups.combineLatest(store.$openGroup).sink { [weak self] in self?.updateGroupIcons($0, open: $1) }
             .store(in: &updates)
         store.start()
+    }
+
+    /// The menu bar is packed to the right, so icons shift when one on their right comes or goes.
+    /// Starting at the right end keeps the arrow and the groups still. macOS remembers the place
+    /// under this name, so dragging the icon elsewhere still works.
+    private static func makeItem(_ name: String, position: Int) -> NSStatusItem {
+        let key = "NSStatusItem Preferred Position \(name)"
+        if UserDefaults.standard.object(forKey: key) == nil { UserDefaults.standard.set(position, forKey: key) }
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        item.autosaveName = name
+        return item
     }
 
     /// Opening the app again while it runs is the way back if the arrow is ever lost.
@@ -42,8 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         for group in groups {
             let icon = groupItems[group.id] ?? {
-                let new = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-                new.autosaveName = "group-\(group.id)"
+                let new = Self.makeItem("right-\(group.id)", position: 2 + groupItems.count)
                 new.button?.target = self
                 new.button?.action = #selector(groupClicked)
                 new.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])

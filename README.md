@@ -48,7 +48,8 @@ Shown icons hide again after 10 seconds, unless you are using one of them. You c
 
 - Tuckbar uses a private macOS framework, `MenuBarClientCore`. A macOS update may break it. If the framework is missing, icons stay visible and the panel says so.
 - The clock, Wi-Fi, Control Center and other system items always stay visible.
-- A group shows its icons where they normally sit, not in a menu under the group icon. Hold Command and drag to rearrange them.
+- A group shows its icons where they normally sit, not in a menu under the group icon.
+- The menu bar is packed to the right, so an icon that comes or goes shifts everything on its left. Hold Command and drag the icons you hide to the left end once, and the rest stays still.
 - Hiding works per app. An app with several icons hides all of them.
 - macOS does not say which apps have an icon, so hiding some apps in the list may do nothing.
 - Apps running from outside `/Applications` may disappear while icons are hidden, even if you did not pick them. macOS does not always recognize them.
