@@ -13,6 +13,8 @@ Open an [issue](https://github.com/iiy9/tuckbar/issues/new/choose). The most use
 3. Try your change on macOS 27: hide an icon, show it, and quit Tuckbar. Every icon should come back.
 4. Open a pull request that says what changed and how you tried it.
 
+If the panel looks different, run `./Tools/demo.sh` (needs ffmpeg) and commit the new animation.
+
 For a larger change, open an issue first so we can agree on the approach.
 
 If you change the panel or the icon, run `./Tools/render.sh` and commit the new images.

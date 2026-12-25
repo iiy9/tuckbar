@@ -2,14 +2,9 @@
 <h1 align="center">Tuckbar</h1>
 <p align="center"><b>It's for macOS 27. But it doesn't ask for permissions.</b></p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.png">
-    <img src="docs/panel-light.png" width="352" alt="The Tuckbar panel: groups on top, then a list of apps with a menu for each, and settings below">
-  </picture>
-</p>
+<p align="center"><img src="docs/demo.gif" width="680" alt="Animation: menu bar icons slide away behind an arrow, and a group of three opens and closes with a click"></p>
 
-Tuckbar hides the menu bar icons you don't need to see all the time. Pick the apps, click the arrow, and they are gone. Click again and they are back.
+Tuckbar hides the menu bar icons you don't need to see all the time. Pick the apps, click the arrow, and they are gone. Click again and they are back. Or put a few behind one icon of their own.
 
 macOS 27 broke the trick that older menu bar tidiers relied on. Tuckbar uses the system's own way of hiding icons, and you pick apps from a list, so it needs no Accessibility or Screen Recording access.
 
@@ -36,6 +31,13 @@ cd tuckbar
 Requires macOS 27.
 
 ## Use
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.png">
+    <img src="docs/panel-light.png" width="352" alt="The Tuckbar panel: groups on top, then a list of apps with a menu for each, and settings below">
+  </picture>
+</p>
 
 - **Click the arrow** to hide or show the apps you picked.
 - **Right-click the arrow** to pick apps, make groups and change settings.
@@ -75,7 +77,8 @@ macOS 27 can limit the menu bar to a list of allowed apps. Tuckbar asks for that
 | `Sources/main.swift` | The arrow in the menu bar |
 | `Sources/Shim.m` | Calls into the private framework |
 | `Tests/run.sh` | Checks which icons get tucked away |
-| `Tools/render.sh` | Redraws the icon and the images above |
+| `Tools/render.sh` | Redraws the icon and the panel images |
+| `Tools/demo.sh` | Redraws the animation, with made-up icons |
 
 ## More from this family
 
