@@ -1,0 +1,25 @@
+#!/bin/zsh
+# Puts Tuckbar.app in /Applications, the only place macOS recognizes it, or removes it.
+set -e
+SOURCE=${TUCKBAR_APP:-@APP@}
+DEST=/Applications/Tuckbar.app
+
+stop() {
+  pkill -x Tuckbar || return 0
+  while pgrep -x Tuckbar >/dev/null; do sleep 0.1; done
+}
+
+case "${1:-install}" in
+  install)
+    [[ -d "$SOURCE" ]] || { echo "Tuckbar.app not found at $SOURCE" >&2; exit 1; }
+    stop
+    rm -rf $DEST
+    cp -R "$SOURCE" $DEST
+    open $DEST
+    echo "Tuckbar is running. Click the arrow in the menu bar." ;;
+  uninstall)
+    stop
+    rm -rf $DEST
+    echo "Removed $DEST" ;;
+  *) echo "Usage: tuckbar [install|uninstall]" >&2; exit 1 ;;
+esac

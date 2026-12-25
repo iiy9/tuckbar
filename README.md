@@ -1,0 +1,80 @@
+<p align="center"><img src="docs/icon.png" width="112" alt=""></p>
+<h1 align="center">Tuckbar</h1>
+<p align="center"><b>It's for macOS 27. But it doesn't ask for permissions.</b></p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.png">
+    <img src="docs/panel-light.png" width="352" alt="The Tuckbar panel: a list of apps with a switch for each, and settings below">
+  </picture>
+</p>
+
+Tuckbar hides the menu bar icons you don't need to see all the time. Pick the apps, click the arrow, and they are gone. Click again and they are back.
+
+macOS 27 broke the trick that older menu bar tidiers relied on. Tuckbar uses the system's own way of hiding icons, and you pick apps from a list, so it needs no Accessibility or Screen Recording access.
+
+## Install
+
+```sh
+brew tap iiy9/tuckbar https://github.com/iiy9/tuckbar
+brew install iiy9/tuckbar/tuckbar
+tuckbar
+```
+
+The last command copies Tuckbar to `/Applications` and opens it. Run it again after an update.
+
+Homebrew builds Tuckbar on your Mac. There is no ready-made download, because the app is not notarized by Apple.
+
+To build it without Homebrew, install Xcode or its Command Line Tools, then:
+
+```sh
+git clone https://github.com/iiy9/tuckbar
+cd tuckbar
+./build.sh install
+```
+
+Requires macOS 27.
+
+## Use
+
+- **Click the arrow** to hide or show the apps you picked.
+- **Right-click the arrow** to pick apps and change settings.
+- **Lost the arrow?** Open Tuckbar again from Applications. Every icon comes back.
+
+Shown icons hide again after 10 seconds. You can change that or turn it off. Quitting Tuckbar brings every icon back.
+
+## Limits
+
+- Tuckbar uses a private macOS framework, `MenuBarClientCore`. A macOS update may break it. If the framework is missing, icons stay visible and the panel says so.
+- The clock, Wi-Fi, Control Center and other system items always stay visible.
+- Hiding works per app. An app with several icons hides all of them.
+- macOS does not say which apps have an icon, so switching on some apps in the list may do nothing.
+- Apps running from outside `/Applications` may disappear while icons are hidden, even if you did not pick them. macOS does not always recognize them.
+- Tuckbar itself only works from `/Applications`, for the same reason.
+
+## Uninstall
+
+Turn off **Start at login**, then:
+
+```sh
+tuckbar uninstall
+brew uninstall tuckbar
+```
+
+## How it works
+
+macOS 27 can limit the menu bar to a list of allowed apps. Tuckbar asks for that list to contain every running app except the ones you picked. When Tuckbar quits, macOS lifts the limit.
+
+| File | What it does |
+|---|---|
+| `Sources/Store.swift` | Settings, the app list, hiding and showing |
+| `Sources/PanelView.swift` | The panel |
+| `Sources/main.swift` | The arrow in the menu bar |
+| `Sources/Shim.m` | Calls into the private framework |
+| `Tools/render.sh` | Redraws the icon and the images above |
+
+## Credits
+
+[Hidden Bar](https://github.com/dwarvesf/hidden) worked out how to hide icons on macOS 27. Tuckbar learned it from there.
+
+[MIT license](LICENSE)
