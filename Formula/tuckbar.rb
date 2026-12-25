@@ -1,12 +1,12 @@
 class Tuckbar < Formula
   desc "Hide menu bar icons on macOS 27 without granting permissions"
   homepage "https://github.com/iiy9/tuckbar"
-  url "https://github.com/iiy9/tuckbar/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "e0a5f908c5ce4de92c5a9535776d5b1c7c90fc893c72f671245cd1400b61de46"
+  url "https://github.com/iiy9/tuckbar/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "be603692a8b6f9251fb3728aae834917f78c44d869ce7235f7564d5d55cd7325"
   license "MIT"
 
   depends_on arch: :arm64
-  depends_on :macos
+  depends_on macos: :golden_gate
 
   def install
     system "./build.sh"
