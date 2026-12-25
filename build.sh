@@ -6,7 +6,7 @@
 #   SIGN_ID="Developer ID Application: ..." ./build.sh
 set -e
 cd "${0:h}"
-VERSION=0.1.1
+VERSION=0.2.0
 APP=build/Tuckbar.app
 TARGET=arm64-apple-macosx26.0
 

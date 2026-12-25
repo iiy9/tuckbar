@@ -12,4 +12,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ./build.sh
+      - run: ./Tests/run.sh
       - run: codesign --verify --strict build/Tuckbar.app

@@ -5,7 +5,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.png">
-    <img src="docs/panel-light.png" width="352" alt="The Tuckbar panel: a list of apps with a switch for each, and settings below">
+    <img src="docs/panel-light.png" width="352" alt="The Tuckbar panel: groups on top, then a list of apps with a menu for each, and settings below">
   </picture>
 </p>
 
@@ -38,17 +38,19 @@ Requires macOS 27.
 ## Use
 
 - **Click the arrow** to hide or show the apps you picked.
-- **Right-click the arrow** to pick apps and change settings.
+- **Right-click the arrow** to pick apps, make groups and change settings.
+- **Groups** put several apps behind one icon. Click it to show only their icons, and again to hide them.
 - **Lost the arrow?** Open Tuckbar again from Applications. Every icon comes back.
 
-Shown icons hide again after 10 seconds. You can change that or turn it off. Quitting Tuckbar brings every icon back.
+Shown icons hide again after 10 seconds, unless you are using one of them. You can change that or turn it off. Quitting Tuckbar brings every icon back.
 
 ## Limits
 
 - Tuckbar uses a private macOS framework, `MenuBarClientCore`. A macOS update may break it. If the framework is missing, icons stay visible and the panel says so.
 - The clock, Wi-Fi, Control Center and other system items always stay visible.
+- A group shows its icons where they normally sit, not in a menu under the group icon. Hold Command and drag to rearrange them.
 - Hiding works per app. An app with several icons hides all of them.
-- macOS does not say which apps have an icon, so switching on some apps in the list may do nothing.
+- macOS does not say which apps have an icon, so hiding some apps in the list may do nothing.
 - Apps running from outside `/Applications` may disappear while icons are hidden, even if you did not pick them. macOS does not always recognize them.
 - Tuckbar itself only works from `/Applications`, for the same reason.
 
@@ -71,6 +73,7 @@ macOS 27 can limit the menu bar to a list of allowed apps. Tuckbar asks for that
 | `Sources/PanelView.swift` | The panel |
 | `Sources/main.swift` | The arrow in the menu bar |
 | `Sources/Shim.m` | Calls into the private framework |
+| `Tests/run.sh` | Checks which icons get tucked away |
 | `Tools/render.sh` | Redraws the icon and the images above |
 
 ## Contributing

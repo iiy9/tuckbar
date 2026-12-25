@@ -14,9 +14,12 @@ struct PanelView: View {
             Divider()
             ScrollView {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Apps to hide")
-                        .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                        .padding(.horizontal, 8).padding(.bottom, 4)
+                    title("Groups")
+                    ForEach(store.groups) { groupRow($0) }
+                    Button("New group", systemImage: "plus") { store.addGroup() }
+                        .buttonStyle(.plain).foregroundStyle(.secondary)
+                        .padding(.horizontal, 8).frame(height: 34)
+                    title("Apps")
                     ForEach(mainApps) { row($0) }
                     if !helpers.isEmpty { helperSection }
                 }
@@ -30,8 +33,36 @@ struct PanelView: View {
     }
 
     private var listHeight: CGFloat {
-        let rows = mainApps.count + (showsHelpers ? helpers.count : 0)
-        return min(CGFloat(rows) * 36 + (helpers.isEmpty ? 42 : 78), 400)
+        let rows = store.groups.count + 1 + mainApps.count + (helpers.isEmpty ? 0 : 1) + (showsHelpers ? helpers.count : 0)
+        return min(CGFloat(rows) * 36 + 68, 440)
+    }
+
+    private func title(_ text: String) -> some View {
+        Text(text).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            .padding(.horizontal, 8).frame(height: 22)
+    }
+
+    private func groupRow(_ group: AppGroup) -> some View {
+        HStack(spacing: 10) {
+            Menu {
+                ForEach(AppGroup.symbols, id: \.self) { symbol in
+                    Button { change(group) { $0.symbol = symbol } } label: { Image(systemName: symbol) }
+                }
+            } label: { Image(systemName: group.symbol) }
+                .menuStyle(.borderlessButton).menuIndicator(.hidden).frame(width: 22).help("Change icon")
+            TextField("Name", text: Binding(get: { group.name }, set: { name in change(group) { $0.name = name } }))
+                .textFieldStyle(.plain)
+            Text(group.apps.count == 1 ? "1 app" : "\(group.apps.count) apps").font(.caption).foregroundStyle(.secondary)
+            Button { store.removeGroup(group.id) } label: { Image(systemName: "trash") }
+                .buttonStyle(.borderless).help("Remove group. Its icons come back.")
+        }
+        .padding(.horizontal, 8).frame(height: 34)
+    }
+
+    private func change(_ group: AppGroup, _ edit: (inout AppGroup) -> Void) {
+        var copy = group
+        edit(&copy)
+        store.updateGroup(copy)
     }
 
     private var header: some View {
@@ -49,10 +80,9 @@ struct PanelView: View {
     }
 
     private var status: String {
-        let count = store.hidden.count
-        if count == 0 { return "Pick the apps to tuck away" }
-        let apps = count == 1 ? "1 app" : "\(count) apps"
-        return store.collapsed ? "\(apps) tucked away" : "\(apps) showing"
+        let grouped = store.groups.reduce(0) { $0 + $1.apps.count }
+        if store.hidden.isEmpty && grouped == 0 { return "Pick what to tuck away" }
+        return "\(store.hidden.count) hidden, \(grouped) in groups"
     }
 
     private func banner(_ text: String) -> some View {
@@ -71,10 +101,13 @@ struct PanelView: View {
             }
             Text(app.name).lineLimit(1)
             Spacer()
-            Toggle("Hide \(app.name)", isOn: Binding(
-                get: { store.hidden.contains(app.id) },
-                set: { store.setHidden(app.id, $0) }))
-                .toggleStyle(.switch).controlSize(.mini).labelsHidden()
+            Picker(app.name, selection: Binding(get: { store.place(of: app.id) }, set: { store.move(app.id, to: $0) })) {
+                Text("Shown").tag(Place.shown)
+                Text("Hidden").tag(Place.hidden)
+                if !store.groups.isEmpty { Divider() }
+                ForEach(store.groups) { Text($0.name).tag(Place.group($0.id)) }
+            }
+            .labelsHidden().controlSize(.small).fixedSize()
         }
         .padding(.horizontal, 8).frame(height: 34)
     }

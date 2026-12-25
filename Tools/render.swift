@@ -14,11 +14,10 @@ final class KeyWindow: NSWindow {
 
 @MainActor func renderPanel(dark: Bool, to path: String) {
     let store = Store()
-    let demo = [("Calendar", true), ("Mail", false), ("Music", true), ("Notes", true), ("Weather", false)]
-    store.apps = demo.map { name, _ in
-        AppRow(id: name, name: name, icon: NSWorkspace.shared.icon(forFile: "/System/Applications/\(name).app"), isHelper: false)
-    }
-    store.hidden = Set(demo.filter(\.1).map(\.0))
+    let names = ["Calendar", "Mail", "Music", "Notes", "Weather"]
+    store.apps = names.map { AppRow(id: $0, name: $0, icon: NSWorkspace.shared.icon(forFile: "/System/Applications/\($0).app"), isHelper: false) }
+    store.hidden = ["Weather"]
+    store.groups = [AppGroup(name: "Work", symbol: "briefcase", apps: ["Calendar", "Mail", "Notes"])]
     store.collapsed = true
     store.startsAtLogin = true
     let host = NSHostingView(rootView: PanelView(store: store)
