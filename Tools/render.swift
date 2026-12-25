@@ -31,6 +31,8 @@ final class KeyWindow: NSWindow {
     window.isOpaque = false
     window.appearance = host.appearance
     window.contentView = host
+    window.setFrameOrigin(NSPoint(x: -5000, y: -5000))
+    window.orderFrontRegardless()
     RunLoop.main.run(until: Date().addingTimeInterval(0.5))
     let size = host.bounds.size
     let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * 2), pixelsHigh: Int(size.height * 2),

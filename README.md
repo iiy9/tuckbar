@@ -23,9 +23,9 @@ tuckbar
 
 The last command copies Tuckbar to `/Applications` and opens it. Run it again after an update.
 
-Homebrew builds Tuckbar on your Mac. There is no ready-made download, because the app is not notarized by Apple.
+Homebrew builds Tuckbar on your Mac, which needs Xcode 27 or its Command Line Tools. There is no ready-made download, because the app is not notarized by Apple.
 
-To build it without Homebrew, install Xcode or its Command Line Tools, then:
+To build it without Homebrew, install Xcode or its Command Line Tools (26 or later), then:
 
 ```sh
 git clone https://github.com/iiy9/tuckbar
