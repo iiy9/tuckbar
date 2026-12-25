@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Redraws docs/demo.gif and docs/social.png with made-up data. Needs ffmpeg.
+# Redraws docs/demo.gif, docs/social.png and docs/card.png with made-up data. Needs ffmpeg.
 set -e
 cd "${0:h}/.."
 rm -rf build/demo; mkdir -p build/demo docs

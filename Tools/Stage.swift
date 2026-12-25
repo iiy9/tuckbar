@@ -133,3 +133,30 @@ final class KeyWindow: NSWindow {
     for frame in 0..<Int(seconds * fps) { shoot(Double(frame) / fps, String(format: "%@/f%04d.png", folder, frame), settle: 0.012) }
     shoot(still, "\(folder)/still.png", settle: 0.4)
 }
+
+/// The card that the other apps' READMEs show and link to.
+struct Card: View {
+    let name: String
+    let line: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            // The icon file has a transparent margin of about a tenth on each side.
+            Image(nsImage: NSImage(contentsOfFile: "docs/icon.png")!).resizable().frame(width: 100, height: 100).padding(-10)
+            Spacer()
+            Text(name).font(.system(size: 32, weight: .bold)).tracking(-0.6)
+            Text(line).font(.system(size: 21)).opacity(0.7).lineSpacing(2).padding(.top, 6)
+        }
+        .foregroundStyle(ink).padding(28)
+        .frame(width: 400, height: 280, alignment: .leading)
+        .background(paper, in: .rect(cornerRadius: 28))
+        .overlay(RoundedRectangle(cornerRadius: 28).strokeBorder(ink.opacity(0.1), lineWidth: 1.5))
+    }
+}
+
+@MainActor func renderCard(_ name: String, _ line: String) {
+    let renderer = ImageRenderer(content: Card(name: name, line: line))
+    renderer.scale = 2
+    try! NSBitmapImageRep(cgImage: renderer.cgImage!).representation(using: .png, properties: [:])!
+        .write(to: URL(fileURLWithPath: "docs/card.png"))
+}

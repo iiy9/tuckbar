@@ -82,11 +82,11 @@ macOS 27 can limit the menu bar to a list of allowed apps. Tuckbar asks for that
 
 ## More from this family
 
-| App | What it does |
-|---|---|
-| [Portbar](https://github.com/iiy9/portbar) | Shows which project is on which port, and stops it. |
-| [Clipbar](https://github.com/iiy9/clipbar) | Remembers the last texts you copied, in memory only. |
-| [Cambar](https://github.com/iiy9/cambar) | A quick look at your camera before a call. |
+<p align="center">
+  <a href="https://github.com/iiy9/portbar"><img src="https://raw.githubusercontent.com/iiy9/portbar/main/docs/card.png" width="32%" alt="Portbar: see what runs on which port, and stop it"></a>
+  <a href="https://github.com/iiy9/clipbar"><img src="https://raw.githubusercontent.com/iiy9/clipbar/main/docs/card.png" width="32%" alt="Clipbar: find what you copied five copies ago"></a>
+  <a href="https://github.com/iiy9/cambar"><img src="https://raw.githubusercontent.com/iiy9/cambar/main/docs/card.png" width="32%" alt="Cambar: check yourself before the call"></a>
+</p>
 
 ## Contributing
 

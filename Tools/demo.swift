@@ -2,6 +2,7 @@ import SwiftUI
 
 let size = CGSize(width: 680, height: 340)
 MainActor.assumeIsolated {
+    renderCard("Tuckbar", "Hide menu bar icons,\nor group them behind one.")
     render(size: size, seconds: 11, still: 6.2, to: CommandLine.arguments[1]) { t in
         // Hidden icons go at 1.9 and come back for a moment. The group opens at 5.4 and closes at 8.
         let rest = 1 - ramp(t, 1.9) + ramp(t, 10.3)
